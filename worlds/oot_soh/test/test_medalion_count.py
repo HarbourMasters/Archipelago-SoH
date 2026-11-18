@@ -1,5 +1,5 @@
 from .bases import SohTestBase
-from ..Enums import Items, Regions, Events
+from ..Enums import Items
 from .. import LogicHelpers
 from .. import Options
 from ..Regions import dungeon_reward_item_mapping
