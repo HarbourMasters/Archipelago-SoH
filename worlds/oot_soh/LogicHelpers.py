@@ -233,7 +233,9 @@ class CanAffordSlot(Rule, game="Ship of Harkinian"):
         
         def _evaluate(self, state: CollectionState) -> bool:
             world = state.multiworld.worlds[self.player]
-            wallet = get_wallet_for_shop_slot(self.location, world)[0] #type: ignore
+            wallet = get_wallet_for_shop_slot(self.location, world)[0]
+            if wallet is None:
+                return True
             prog_wallet_count = progressive_items[Items.PROGRESSIVE_WALLET].index(wallet) + 1
             return state.has(Items.PROGRESSIVE_WALLET, self.player, prog_wallet_count)
 
@@ -242,24 +244,27 @@ class CanAffordSlot(Rule, game="Ship of Harkinian"):
         
         @override
         def explain_json(self, state: CollectionState | None = None) -> list[JSONMessagePart]:
+            if state is None:
+                return [{"type": "text", "text": str(self)}]
             data = get_wallet_for_shop_slot(self.location, state.multiworld.worlds[self.player])
-            verb = "Missing " if state and not self(state) else "Has "
-            messages: list[JSONMessagePart] = [{"type": "text", "text": verb}]
-            if state:
-                color = "green" if self(state) else "salmon"
-                messages.append({"type": "color", "color": color, "text": data[0]})
-                messages.append({"type": "text", "text": f" to buy item for "})
-                messages.append({"type": "color", "color": "cyan", "text": str(data[1])})
-                messages.append({"type": "text", "text": f" rupees"})
-            else:
-                messages.append({"type": "item_name", "flags": 0b001, "text": data[0], "player": self.player})
-            return messages
+            if data[0] is None:
+                return [{"type": "text", "text": "Item is free"}]
+            color = "green" if self(state) else "salmon"
+            return [
+                {"type": "text", "text": "Has " if self(state) else "Missing "},
+                {"type": "color", "color": color, "text": data[0]},
+                {"type": "text", "text": " to buy item for "},
+                {"type": "color", "color": "cyan", "text": str(data[1])},
+                {"type": "text", "text": " rupees"},
+            ]
 
         @override
         def explain_str(self, state: CollectionState | None = None) -> str:
-            data = get_wallet_for_shop_slot(self.location, state.multiworld.worlds[self.player])
             if state is None:
                 return str(self)
+            data = get_wallet_for_shop_slot(self.location, state.multiworld.worlds[self.player])
+            if data[0] is None:
+                return "Item is free"
             prefix = "Has" if self(state) else "Missing"
             return f"{prefix} {data[0]} to buy item for {str(data[1])} rupees"
 
@@ -268,8 +273,10 @@ class CanAffordSlot(Rule, game="Ship of Harkinian"):
             return f"Has wallet large enough to buy the item at {str(self.location)}"
 
 
-def get_wallet_for_shop_slot(location: Locations, world: "SohWorld") -> tuple[str, int]:
+def get_wallet_for_shop_slot(location: Locations, world: "SohWorld") -> tuple[str | None, int]:
     price = world.shop_prices.get(location, 500)
+    if price == 0:
+        return None, 0
     for wallet, amount in wallet_capacities.items():
         if amount >= price:
             return str(wallet), price
