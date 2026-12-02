@@ -89,8 +89,8 @@ If this is turned on, Ganon's Castle Boss Key will be granted after loading back
 
 ## Can I play this in co-op with someone else on the same slot?
 
-Yes! It will automatically sync items obtained between everyone that is connected to the same slot. Keep in mind that in-game events like defeated dungeons, blown up boulders etc *aren't* synced between players.  
-It doesn't matter if players are connected at the same time. This also means you can make a new savefile yourself on a different machine and pick up where you left off!
+Yes! It will automatically sync items obtained between everyone that is connected to the same slot.  
+This also means you can make a new savefile yourself on a different machine and pick up where you left off!
 
 ## Can I play this offline?
 
@@ -142,13 +142,13 @@ This depends heavily on the player's chosen settings. By default it's around 370
 
 ## What do items from other worlds look like in Ship of Harkinian?
 
-Ship of Harkinian uses custom models for Archipelago items.
+Your own items will have the standard Ship of Harkinian models for which item they are, including the "fake" items that are ice traps.  
+Items for other Zelda games in the MultiWorld will also use a related model from Ship of Harkinian.  
+Items from other non-Zelda games in the MultiWorld will use a custom Archipelago Model that is displayed like the following:
 - Progression items will show up as coloured orbs with an arrow beside them.
 - Useful items are the same but without the arrow.
 - Junk items will appear as a grayed out version of this.
 - Traps will be disguised as Progression items!
-- Items for yourself will show up just like a regular randomizer, showing the model of whatever item it is.
-- Items for other Zelda games will also show up with a similar model related to that item.
 
 ## Is there an option for no logic?
 
