@@ -5,7 +5,7 @@
 - Archipelago Client v0.6.7 or higher for creating yaml files and generating games which can be found [here](https://github.com/ArchipelagoMW/Archipelago/releases/latest)
 - The .apworld found on our [releases](https://github.com/HarbourMasters/Archipelago-SoH/releases/latest) page for creating yaml files and generating games
 - A separate version of Ship of Harkinian (see releases [here](https://github.com/HarbourMasters/Archipelago-SoH/releases/latest)). Windows, Linux (including Steam Deck) and Mac are supported! The main Ship of Harkinian build cannot be used for AP at this time.
-- An Ocarina of Time ROM. Every version of OoT is supported, a Master Quest ROM is also required when using the Master Quest settings
+- An Ocarina of Time ROM. Every version of OoT that isn't Master Quest is supported, with MQ support coming down the line at some point.
 
 # Installation
 
@@ -17,7 +17,7 @@ Afterwards, in the Archipelago launcher, you can use the built-in `Options Creat
 ## Installing Ship of Harkinian
 
 Unzip your zip file that can be found on the [releases](https://github.com/HarbourMasters/Archipelago-SoH/releases/latest) page to a folder of your choosing.  
-Launch the game, upon opening you will be asked to generate a o2r file, this is where you provide your ROM, if you also have a Master Quest ROM you can provide that after, The SoH discord also has a guide to help you extracting your ROM from whichever physical copy you own.  
+Launch the game, upon opening you will be asked to generate a o2r file, this is where you provide your ROM, The SoH discord also has a guide to help you extracting your ROM from whichever physical copy you own.  
 Once you reach the title screen you have installed Ship of Harkinian.
 
 If you want to know more about Ship of Harkinian itself, please check out the [Ship of Harkinian](https://www.shipofharkinian.com/) website.
@@ -142,9 +142,8 @@ This depends heavily on the player's chosen settings. By default it's around 370
 
 ## What do items from other worlds look like in Ship of Harkinian?
 
-Your own items will have the standard Ship of Harkinian models for which item they are, including the "fake" items that are ice traps.  
-Items for other Zelda games in the MultiWorld will also use a related model from Ship of Harkinian.  
-Items from other non-Zelda games in the MultiWorld will use a custom Archipelago Model that is displayed like the following:
+Your own items will have the standard Ship of Harkinian models for which item they are, including the "fake" items that are ice traps.    
+Items from other games in the MultiWorld will use a custom Archipelago Model that is displayed like the following:
 - Progression items will show up as coloured orbs with an arrow beside them.
 - Useful items are the same but without the arrow.
 - Junk items will appear as a grayed out version of this.
