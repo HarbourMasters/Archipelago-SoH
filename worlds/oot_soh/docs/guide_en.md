@@ -18,7 +18,7 @@ extracting your ROM from whichever physical copy you own. If you want to know mo
 
 ### How to play Archipelago on Ship of Harkinian
 
-In Ship or Harkinian's quest select menu, select Archipelago. Follow the on-screen instructions. After creating the save file, this file will be 
+In Ship of Harkinian's quest select menu, select Archipelago. Follow the on-screen instructions. After creating the save file, this file will be 
 linked to your Archipelago slot and will automatically try to connect when loaded.
 
 In the ESC menu you can find the built-in Archipelago console. To find this, navigate to the "Network" tab, then "Archipelago" in the sidebar.
